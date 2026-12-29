@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkPage from '../../views/WorkPage.astro';
+import { en } from '../../i18n/en';
+---
+
+<BaseLayout locale="en" title={`${en.work.title} · ${en.hero.name}`}>
+  <WorkPage locale="en" />
+</BaseLayout>

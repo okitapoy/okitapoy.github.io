@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperiencePage from '../views/ExperiencePage.astro';
+import { en } from '../i18n/en';
+---
+
+<BaseLayout locale="en" title={`${en.experience.title} · ${en.hero.name}`}>
+  <ExperiencePage locale="en" />
+</BaseLayout>

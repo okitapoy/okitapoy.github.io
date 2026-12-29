@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { en } from '../i18n/en';
+import { fr } from '../i18n/fr';
+---
+
+<BaseLayout locale="en" title={`${en.notFound.title} · ${en.hero.name}`}>
+  <section class="page-hero">
+    <div class="wrap">
+      <h1>{en.notFound.title}</h1>
+      <p class="lead">{en.notFound.body}</p>
+      <p lang="fr"><strong>{fr.notFound.title}.</strong> {fr.notFound.body}</p>
+      <div class="cta-row">
+        <a class="button" href={en.paths.home}>{en.notFound.home}</a>
+        <a class="button secondary" href={fr.paths.home}>{fr.notFound.home}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

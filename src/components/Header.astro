@@ -1,0 +1,80 @@
+---
+import { getContent } from '../i18n';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  currentPath: string;
+  switchPath: string;
+}
+
+const { locale, currentPath, switchPath } = Astro.props;
+const content = getContent(locale);
+const path = currentPath.replace(/\/$/, '') || '/';
+
+const items = [
+  { href: content.paths.work, label: content.nav.work },
+  { href: content.paths.experience, label: content.nav.experience },
+  { href: content.paths.resume, label: content.nav.resume },
+];
+
+function isCurrent(href: string) {
+  const normalized = href.replace(/\/$/, '') || '/';
+  return path === normalized || path.startsWith(`${normalized}/`);
+}
+---
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="header-start">
+      <a class="brand" href={content.paths.home} aria-label="Christian Koy Okitapoy">
+        <span class="brand-mark" aria-hidden="true">CK</span>
+        <span class="brand-name">Christian</span>
+      </a>
+      <nav class="nav-desktop" aria-label={content.nav.menu}>
+        {items.map((item) => (
+          <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </div>
+    <div class="header-actions">
+      <a class="lang-link" href={switchPath} lang={locale === 'en' ? 'fr' : 'en'} hreflang={locale === 'en' ? 'fr' : 'en'}>
+        {content.nav.languageSwitch}
+      </a>
+      <a class="button header-cta" href={content.paths.contact}>{content.nav.contact}</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        {content.nav.menu}
+      </button>
+    </div>
+  </div>
+  <nav class="nav-mobile wrap" id="mobile-nav" aria-label={content.nav.menu} data-mobile-nav>
+    {items.map((item) => (
+      <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+    ))}
+    <a href={content.paths.contact} aria-current={isCurrent(content.paths.contact) ? 'page' : undefined}>{content.nav.contact}</a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const nav = document.querySelector('[data-mobile-nav]');
+
+  if (toggle instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+    const closeLabel = toggle.textContent ?? 'Menu';
+    const openLabel = document.documentElement.lang === 'fr' ? 'Fermer' : 'Close';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      toggle.textContent = open ? openLabel : closeLabel;
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
+    });
+  }
+</script>

@@ -1,0 +1,38 @@
+---
+import { getContent, workPath } from '../i18n';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">{content.nav.work}</p>
+    <h1>{content.work.title}</h1>
+    <p class="lead">{content.work.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap study-list">
+    {content.work.studies.map((study, index) => (
+      <article class="study-card">
+        <div class="study-index">{String(index + 1).padStart(2, '0')}</div>
+        <div>
+          <p class="kicker">{study.kicker}</p>
+          <h2>{study.title}</h2>
+          <p>{study.summary}</p>
+          <ul class="chip-row">
+            {study.stack.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <a class="button secondary" href={workPath(locale, study.slug)}>{content.work.read}</a>
+      </article>
+    ))}
+  </div>
+</section>

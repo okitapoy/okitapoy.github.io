@@ -1,0 +1,65 @@
+---
+import { getContent } from '../i18n';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">{content.nav.experience}</p>
+    <h1>{content.experience.title}</h1>
+    <p class="lead">{content.experience.intro}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="timeline">
+      {content.experience.jobs.map((job) => (
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h2>{job.role}</h2>
+              <p>{job.company} · {job.location}</p>
+            </div>
+            <time>{job.dates}</time>
+          </div>
+          <p>{job.summary}</p>
+          <ul>
+            {job.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.education.title}</h2>
+    <div class="edu-grid">
+      {content.education.items.map((item) => (
+        <article>
+          <h3>{item.title}</h3>
+          <p class="muted">{item.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.community.title}</h2>
+    <article class="community-item">
+      <h3>{content.community.role}</h3>
+      <p class="muted">{content.community.detail}</p>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../views/HomePage.astro';
+import { fr } from '../../i18n/fr';
+---
+
+<BaseLayout locale="fr" title={fr.meta.title} description={fr.meta.description}>
+  <HomePage locale="fr" />
+</BaseLayout>

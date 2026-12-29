@@ -1,0 +1,116 @@
+---
+import { getContent, workPath } from '../i18n';
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+
+<section class="hero">
+  <div class="wrap hero-center">
+    <h1>{content.hero.name}</h1>
+    <p class="lead">{content.hero.lead}</p>
+    <div class="cta-row">
+      <a class="button" href={content.paths.work}>{content.hero.primaryCta}</a>
+      <a class="button secondary" href={content.paths.contact}>{content.hero.secondaryCta}</a>
+    </div>
+    <p class="hero-meta-line">{content.hero.kicker} · {content.hero.location} · {locale === 'fr' ? 'FR / EN' : 'EN / FR'}</p>
+    <dl class="fact-strip">
+      {content.facts.items.map((item) => (
+        <div>
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="wrap prose">
+    <p class="kicker">01</p>
+    <h2>{content.about.title}</h2>
+    {content.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">02</p>
+    <h2>{content.skills.title}</h2>
+    <p class="section-intro">{content.skills.intro}</p>
+    <div class="skill-grid">
+      {content.skills.groups.map((group) => (
+        <article>
+          <h3>{group.title}</h3>
+          <ul class="chip-row">
+            {group.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">03</p>
+    <h2>{content.work.title}</h2>
+    <p class="section-intro">{content.work.intro}</p>
+    <div class="study-list">
+      {content.work.studies.map((study, index) => (
+        <article class="study-card">
+          <div class="study-index">{String(index + 1).padStart(2, '0')}</div>
+          <div>
+            <p class="kicker">{study.kicker}</p>
+            <h3>{study.title}</h3>
+            <p>{study.summary}</p>
+          </div>
+          <a class="button secondary" href={workPath(locale, study.slug)}>{content.work.read}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">04</p>
+    <h2>{content.experience.title}</h2>
+    <p class="section-intro">{content.experience.intro}</p>
+    <div class="timeline">
+      {content.experience.jobs.map((job) => (
+        <article class="job">
+          <div class="job-head">
+            <div>
+              <h3>{job.role}</h3>
+              <p>{job.company} · {job.location}</p>
+            </div>
+            <time>{job.dates}</time>
+          </div>
+          <p>{job.summary}</p>
+        </article>
+      ))}
+    </div>
+    <div class="cta-row" style="margin-top: 1.5rem;">
+      <a class="button secondary" href={content.paths.experience}>{content.nav.experience}</a>
+      <a class="button" href={content.paths.contact}>{content.nav.contact}</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="kicker">05</p>
+    <h2>{content.community.title}</h2>
+    <article class="community-item">
+      <h3>{content.community.role}</h3>
+      <p class="muted">{content.community.detail}</p>
+    </article>
+  </div>
+</section>

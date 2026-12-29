@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ResumePage from '../views/ResumePage.astro';
+import { en } from '../i18n/en';
+---
+
+<BaseLayout locale="en" title={`${en.resume.title} · ${en.hero.name}`}>
+  <ResumePage locale="en" />
+</BaseLayout>

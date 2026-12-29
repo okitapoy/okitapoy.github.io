@@ -1,0 +1,54 @@
+---
+import { getContent } from '../i18n';
+import type { CaseStudy, Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+  study: CaseStudy;
+}
+
+const { locale, study } = Astro.props;
+const content = getContent(locale);
+const labels = locale === 'fr'
+  ? { role: 'Rôle', period: 'Période', problem: 'Problème', work: 'Travail', outcome: 'Résultat' }
+  : { role: 'Role', period: 'Period', problem: 'Problem', work: 'Work', outcome: 'Outcome' };
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">{study.kicker}</p>
+    <h1>{study.title}</h1>
+    <p class="lead">{study.summary}</p>
+    <div class="detail-meta">
+      <div>
+        <p class="muted">{labels.role}</p>
+        <strong>{study.role}</strong>
+      </div>
+      <div>
+        <p class="muted">{labels.period}</p>
+        <strong>{study.period}</strong>
+      </div>
+      <div>
+        <p class="muted">Stack</p>
+        <strong>{study.stack.join(' · ')}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>{labels.problem}</h2>
+    <p>{study.problem}</p>
+    <h2>{labels.work}</h2>
+    <ul class="detail-list">
+      {study.work.map((item) => <li>{item}</li>)}
+    </ul>
+    <h2>{labels.outcome}</h2>
+    <p>{study.outcome}</p>
+    <div class="cta-row">
+      <a class="button secondary" href={content.paths.work}>{content.work.viewAll}</a>
+      <a class="button" href={content.paths.contact}>{content.nav.contact}</a>
+    </div>
+  </div>
+</section>

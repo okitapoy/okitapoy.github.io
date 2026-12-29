@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkDetailPage from '../../views/WorkDetailPage.astro';
+import { en } from '../../i18n/en';
+
+export function getStaticPaths() {
+  return en.work.studies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study },
+  }));
+}
+
+const { study } = Astro.props;
+---
+
+<BaseLayout locale="en" title={`${study.title} · ${en.hero.name}`} description={study.summary}>
+  <WorkDetailPage locale="en" study={study} />
+</BaseLayout>

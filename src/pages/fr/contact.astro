@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactPage from '../../views/ContactPage.astro';
+import { fr } from '../../i18n/fr';
+---
+
+<BaseLayout locale="fr" title={`${fr.contact.title} · ${fr.hero.name}`}>
+  <ContactPage locale="fr" />
+</BaseLayout>

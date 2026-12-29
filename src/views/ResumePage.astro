@@ -1,0 +1,96 @@
+---
+import { getContent, links } from '../i18n';
+
+import type { Locale } from '../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = getContent(locale);
+---
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="kicker">{content.nav.resume}</p>
+    <h1>{content.hero.name}</h1>
+    <p class="lead">{content.hero.kicker} · {content.hero.location}</p>
+    <p class="muted">{content.resume.languages}</p>
+    <p>{content.resume.intro}</p>
+    <div class="resume-actions">
+      <button class="button" type="button" data-print>{content.resume.print}</button>
+      <a class="button secondary" href={`mailto:${links.email}`}>{links.email}</a>
+      <a class="button secondary" href={links.linkedin} rel="noreferrer">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap prose">
+    <h2>{content.about.title}</h2>
+    {content.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.skills.title}</h2>
+    <div class="skill-grid">
+      {content.skills.groups.map((group) => (
+        <article>
+          <h3>{group.title}</h3>
+          <p>{group.items.join(' · ')}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.experience.title}</h2>
+    {content.experience.jobs.map((job) => (
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>{job.role}</h3>
+            <p>{job.company} · {job.location}</p>
+          </div>
+          <time>{job.dates}</time>
+        </div>
+        <ul>
+          {job.bullets.map((bullet) => <li>{bullet}</li>)}
+        </ul>
+      </article>
+    ))}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.education.title}</h2>
+    <div class="edu-grid">
+      {content.education.items.map((item) => (
+        <article>
+          <h3>{item.title}</h3>
+          <p class="muted">{item.detail}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>{content.community.title}</h2>
+    <article class="community-item">
+      <h3>{content.community.role}</h3>
+      <p class="muted">{content.community.detail}</p>
+    </article>
+  </div>
+</section>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
