@@ -2,6 +2,8 @@
 
 Bilingual portfolio site for job applications. English is the default language. French is available at `/fr`.
 
+Live site: [https://okitapoy.github.io](https://okitapoy.github.io)
+
 ## Stack
 
 - Astro
